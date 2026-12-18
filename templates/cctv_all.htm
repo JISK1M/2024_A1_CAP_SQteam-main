@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"/>
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+    <meta property="og:title" content="SQTeam Secure Service">
+    <meta property="og:description" content="보안 솔루션">
+    <title>show all cctvs</title>
+    <style>
+        .line {
+            display:flex;
+        }
+    </style>
+</head>
+<body>
+    {% include "header.htm" %}
+    <div class="grid-container">
+        <div class="line">
+            <div class="grid-item">
+                <div class="Image">
+                    <img class="video" width="400" height="300" src="{% url "stream" %}" alt="loading">
+                </div>
+            </div>
+            <div class="grid-item">
+                <div class="Image">
+                    <img class="video" width="400" height="300" src="{% url "stream2" %}" alt="loading">
+                </div>
+            </div>
+        </div>
+        <div class="line">
+            <div class="grid-item">
+                <div class="Image">
+                    <img class="video" width="400" height="300" src="{% url "stream3" %}" alt="loading">
+                </div>
+            </div>
+            <div class="grid-item">
+                <div class="Image">
+                    <img class="video" width="400" height="300" src="{% static 'images/no_data.png' %}" alt="loading">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% include 'footer.htm' %}
+</body>
+</html>

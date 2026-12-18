@@ -1,0 +1,19 @@
+{% load static %}
+
+<header>
+    <div class="header_Title">
+        <a href="{% url 'main' %}"><img src="{% static 'images/스몰 팀 로고.png'  %}" 
+                                        alt="팀 로고" style="width: 75px; height: 75px;"></a>
+    </div>
+    <div class="header_nav">
+        <ul>
+            <li><a href="{% url 'notices' %}">Notice</a></li>
+            <li><a href="{% url 'event' %}">Event log</a></li>
+            <li> <a href="{% url 'about' %}">About</a> </li>
+            <li> <a href="{% url 'show_all' %}">CCTV</a> </li>
+{#            <li> <a style="color: fuchsia" href="#">Params</a> </li> <!-- Params -->#}
+        </ul>
+    </div>
+    <div class="header_activate">
+    </div>
+</header>

@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"/>
+    <meta property="og:title" content="SQTeam Secure Service">
+    <meta property="og:description" content="보안 솔루션">
+    <title>Secure log DB</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            color: #007bff;
+        }
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .table-header {
+            display: flex;
+            flex-direction: row;
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .table-header div {
+            flex: 1;
+            padding: 10px;
+            font-weight: bold;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .table-container {
+            max-height: 315px;
+            overflow-y: auto;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            white-space: nowrap;
+        }
+        td {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f1f1;
+        }
+        td .content-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-container {
+            flex: 0 0 300px;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .wrap form {
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .wrap form input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .wrap form input[type="submit"]:hover {
+            background-color: #218838;
+        }
+        .wrap form input[type="text"],
+        .wrap form textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .wrap form textarea {
+            height: 150px;
+        }
+        .content-preview {
+            max-height: 50px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            color: #007bff;
+        }
+        .content-full {
+            display: none;
+        }
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+        .write-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .write-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <script>
+        function toggleContent(id) {
+            var preview = document.getElementById('preview-' + id);
+            var fullContent = document.getElementById('full-' + id);
+            if (preview.style.display === 'none') {
+                preview.style.display = 'block';
+                fullContent.style.display = 'none';
+            } else {
+                preview.style.display = 'none';
+                fullContent.style.display = 'block';
+            }
+        }
+        function toggleForm() {
+            var formContainer = document.getElementById('form-container');
+            if (formContainer.style.display === 'none' || formContainer.style.display === '') {
+                formContainer.style.display = 'block';
+            } else {
+                formContainer.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    {% include "header.htm" %}
+    <div class="container">
+        <h1>게시판</h1>
+        <div class="button-container">
+            <button class="write-btn" onclick="toggleForm()">글쓰기</button>
+        </div>
+        <div class="form-container" id="form-container">
+            <div class="wrap">
+                <form action="{% url 'notices' %}" method="post">
+                    {% csrf_token %}
+                    <input type="text" name="title" placeholder="제목을 입력하세요" value="{{ notice.title }}" required>
+                    <textarea name="content" placeholder="내용을 입력하세요" rows="8" required>{{ notice.content }}</textarea>
+                    <input type="submit" value="업로드"/>
+                </form>
+            </div>
+        </div>
+        <div class="content-container">
+            <div class="table-container">
+                <table class="notice">
+                    <tr style="background-color: #e9ecef;">
+                        <th>순번</th>
+                        <th>제목</th>
+                        <th>내용</th>
+                        <th>작성일자</th>
+                        <th></th>
+                    </tr>
+                    <tbody>
+                    {% if notice_enable %}
+                        {% for data in notice_enable %}
+                            <tr class="{% cycle 'odd' 'even' %}">
+                                <td style="text-align:left;">{{ forloop.counter }}</td>
+                                <td>{{ data.title }}</td>
+                                <td onclick="toggleContent('{{ forloop.counter }}')" style="cursor: pointer;">
+                                    <div class="content-wrapper">
+                                        <div class="content-preview" id="preview-{{ forloop.counter }}">
+                                            {{ data.content|truncatechars:30 }}
+                                        </div>
+                                        <div class="content-full" id="full-{{ forloop.counter }}">
+                                            {{ data.content }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ data.time|date:'Y-m-d H:i' }}</td>
+                                <td>
+                                    <form action="{% url 'delete_notice' data.title %}" method="post" style="display:inline;">
+                                        {% csrf_token %}
+                                        <input type="submit" value="삭제" onclick="return confirm('게시글을 삭제하시겠습니까?');" style="background-color: #dc3545; color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer;">
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">작성된 게시글이 없습니다.</td>
+                        </tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% include 'footer.htm' %}
+</body>
+</html>

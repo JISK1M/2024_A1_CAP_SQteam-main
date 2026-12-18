@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"/>
+    <meta property="og:title" content="SQTeam Secure Service">
+    <meta property="og:description" content="보안 솔루션">
+    <title>Secure log DB</title>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* 상단에 배치되도록 조정 */
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .table-header {
+            display: flex;
+            flex-direction: row;
+            background-color: #f2f2f2;
+            padding: 10px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .table-header div {
+            flex: 1;
+            padding: 10px;
+            font-weight: bold;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .table-container {
+            max-height: 315px; /* 표의 최대 높이 설정 */
+            overflow-y: auto; /* 세로 스크롤바 추가 */
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .wrap {
+            text-align: center;
+        }
+        .wrap form {
+            display: inline-block;
+            text-align: left;
+            background-color: #fff;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .wrap form input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .wrap form input[type="text"],
+        .wrap form textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .wrap form textarea {
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+    {% include "header.htm" %}
+    <div class="content">
+        <div class="container">
+            <h1>기록</h1>
+            <div class="table-header">
+                <div>No.</div>
+                <div>시간</div>
+                <div>위치</div>
+                <div>기록</div>
+                <div>경로</div>
+            </div>
+            <div class="table-container">
+                <table class="notice">
+                    <tbody>
+                    {% if event_enable %}
+                        {% for data in event_enable %}
+                            <tr class="{% cycle 'odd' 'even' %}">
+                                <td style="text-align:center;">{{ forloop.counter }}</td>
+                                <td>{{ data.time|date:'Y-m-d H:i' }}</td>
+                                <td>{{ data.where }}</td>
+                                <td>{{ data.event }}</td>
+                                <td><a href="{% static 'media' %}{{ data.path }}">{{ data.path }}</a></td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">기록이 없습니다.</td>
+                        </tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% include 'footer.htm' %}
+</body>
+</html>

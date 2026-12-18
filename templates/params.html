@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/about.css' %}"/>
+    <meta property="og:title" content="SQTeam Secure Service">
+    <meta property="og:description" content="보안 솔루션">
+
+    <style>
+        .MAIN {
+            position: relative;
+            width: 100%;
+        }
+        .Image {
+            position: relative;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+
+    <title>About SQ team</title>
+</head>
+<body>
+{% include "header.htm" %}
+    <h1> Parameters </h1>
+    <section class="MAIN">
+        <form method="post" id="paramsForm">
+            {% csrf_token %}
+            <label for="time">시간 (시간 : 30분 단위):</label>
+            <select id="time" name="time" required>
+                {% for index, time in time_options.items %}
+                    <option value="{{ index }}" {% if time_index == index %}selected{% endif %}>{{ time }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <label for="sensitivity">민감도 (0 ~ 100%):</label>
+            <input type="range" id="sensitivity" name="sensitivity" min="0" max="100" value="{{ sensitivity }}" oninput="this.nextElementSibling.value = this.value">
+            <output>{{ sensitivity }}</output>
+            <br>
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+{% include 'footer.htm' %}
+
+<script>
+    document.getElementById('paramsForm').addEventListener('submit', function() {
+        alert('설정이 완료되었습니다');
+    });
+</script>
+
+</body>
+</html>
